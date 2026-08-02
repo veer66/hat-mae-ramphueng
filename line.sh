@@ -1,7 +1,9 @@
 #!/bin/sh
 
-HAT_MAE_RAMPHUENG_PREFIX=$HOME/.local/hat-mae-ramphung
-HAT_MAE_RAMPHUENG_WINE_VERSION=11.14
+set -e
+
+: "${HAT_MAE_RAMPHUENG_PREFIX:=$HOME/.local/hat-mae-ramphung}"
+: "${HAT_MAE_RAMPHUENG_WINE_VERSION:=11.14}"
 export WINEARCH=win32
 export WINEPREFIX=$HAT_MAE_RAMPHUENG_PREFIX/wine
 
