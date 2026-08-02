@@ -23,6 +23,17 @@ via the WINE compatibility layer.
   ./line.sh
 #+END_SRC
 
+* Configuration
+
+You might want to use different version of Wine, or storing applications and data to different places.
+
+#+BEGIN_SRC shell
+  export HAT_MAE_RAMPHUENG_WINE_VERSION=11.13
+  export HAT_MAE_RAMPHUENG_PREFIX=$HOME/line-home
+  ./hat-mae-ramphueng.sh
+#+END_SRC
+
+
 
 * Acknowledgement
 

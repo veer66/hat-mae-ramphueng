@@ -7,8 +7,8 @@ die() {
     exit 1
 }
 
-HAT_MAE_RAMPHUENG_PREFIX=$HOME/.local/hat-mae-ramphung
-HAT_MAE_RAMPHUENG_WINE_VERSION=11.14
+: "${HAT_MAE_RAMPHUENG_PREFIX:=$HOME/.local/hat-mae-ramphung}"
+: "${HAT_MAE_RAMPHUENG_WINE_VERSION:=11.14}"
 
 command -v wget 2> /dev/null || die "Cannot find wget and it is needed"
 
