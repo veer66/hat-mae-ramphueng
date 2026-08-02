@@ -1,0 +1,8 @@
+#+TITLE: hat-mae-ramphuang
+
+The tool hat-mae-ramphuang takes its name from Mae Ramphung Beach in Rayong,
+Thailand. However, it has no actual connection to that beach,
+and it is not affiliated with LINE Corporation.
+Instead, it is a utility specifically designed to
+install the LINE messaging application on GNU/Linux systems
+via the WINE compatibility layer.
