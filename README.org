@@ -7,13 +7,22 @@ Instead, it is a utility specifically designed to
 install the LINE messaging application on GNU/Linux systems
 via the WINE compatibility layer.
 
-* How to run
+* How to install
 
 #+BEGIN_SRC shell
   wget https://raw.githubusercontent.com/veer66/hat-mae-ramphueng/refs/heads/main/hat-mae-ramphueng.sh
   chmod 755 hat-mae-ramphueng.sh
   ./hat-mae-ramphueng.sh
 #+END_SRC
+
+* How to (re)run
+
+#+BEGIN_SRC shell
+  wget https://raw.githubusercontent.com/veer66/hat-mae-ramphueng/refs/heads/main/line.sh
+  chmod 755 line.sh
+  ./line.sh
+#+END_SRC
+
 
 * Acknowledgement
 
