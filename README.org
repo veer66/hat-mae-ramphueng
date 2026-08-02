@@ -14,3 +14,7 @@ via the WINE compatibility layer.
   chmod 755 hat-mae-ramphueng.sh
   ./hat-mae-ramphueng.sh
 #+END_SRC
+
+* Acknowledgement
+
+Thanks to watchoo's guidance on the installation method.
