@@ -37,4 +37,4 @@ You might want to use different version of Wine, or storing applications and dat
 
 * Acknowledgement
 
-Thanks to watchoo's guidance on the installation method.
+Thanks to [[https://github.com/watchoo-0633][Watcharapong (aka watchoo)]]'s guidance on the installation method.
