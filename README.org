@@ -7,6 +7,15 @@ Instead, it is a utility specifically designed to
 install the LINE messaging application on GNU/Linux systems
 via the WINE compatibility layer.
 
+* Pre-requisites
+
+Ensure the following tools are installed and available in your =PATH=:
+
+- =wine= (including =wineserver=)
+- =wget=
+- =openssl=
+- =osslsigncode=
+
 * How to install
 
 #+BEGIN_SRC shell
@@ -33,7 +42,9 @@ You might want to use different version of Wine, or storing applications and dat
   ./hat-mae-ramphueng.sh
 #+END_SRC
 
+* Disclaimer
 
+Since 2026-12-12T13:00:00Z, this project has mainly been used as an AI agent.
 
 * Acknowledgement
 
