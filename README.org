@@ -44,7 +44,7 @@ You might want to use different version of Wine, or storing applications and dat
 
 * Disclaimer
 
-Since 2026-12-12T13:00:00Z, this project has mainly been used as an AI agent.
+Since 2026-12-12T13:00:00Z, this project has mainly been edited by AI agents.
 
 * Acknowledgement
 
