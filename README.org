@@ -11,10 +11,21 @@ via the WINE compatibility layer.
 
 Ensure the following tools are installed and available in your =PATH=:
 
-- =wine= (including =wineserver=)
+- =wine= (including =wineserver= and =win32=)
 - =wget=
 - =openssl=
 - =osslsigncode=
+
+** Install pre-requisites on Debian-based distros
+
+As root,
+
+```
+# apt-get install wget wine openssl osslsigncode
+# dpkg --add-architecture i386 && apt-get update && apt-get install wine32:i386
+```
+
+And, then reboot.
 
 * How to install
 
