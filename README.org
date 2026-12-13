@@ -20,10 +20,11 @@ Ensure the following tools are installed and available in your =PATH=:
 
 As root,
 
-```
-# apt-get install wget wine openssl osslsigncode
-# dpkg --add-architecture i386 && apt-get update && apt-get install wine32:i386
-```
+#+BEGIN_SRC shell
+  # apt-get install wget wine openssl osslsigncode
+  # dpkg --add-architecture i386 && apt-get update && apt-get install wine32:i386
+#+END_SRC
+
 
 And, then reboot.
 
