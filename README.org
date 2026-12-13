@@ -2,7 +2,7 @@
 
 The tool hat-mae-ramphuang takes its name from Mae Ramphung Beach in Rayong,
 Thailand. However, it has no actual connection to that beach,
-and it is not affiliated with LINE Corporation.
+and it is not affiliated with LY Corporation.
 Instead, it is a utility specifically designed to
 install the LINE messaging application on GNU/Linux systems
 via the WINE compatibility layer.
@@ -56,7 +56,6 @@ And, then reboot.
 You might want to use different version of Wine, or storing applications and data to different places.
 
 #+BEGIN_SRC shell
-  export HAT_MAE_RAMPHUENG_WINE_VERSION=11.13
   export HAT_MAE_RAMPHUENG_PREFIX=$HOME/line-home
   ./hat-mae-ramphueng.sh
 #+END_SRC
