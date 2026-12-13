@@ -32,6 +32,13 @@ Ensure the following tools are installed and available in your =PATH=:
   ./line.sh
 #+END_SRC
 
+** On Arch-based distros with yay
+
+#+BEGIN_SRC shell
+  $ yay -S hat-mae-ramphueng
+  $ hat-mae-ramphueng.sh
+#+END_SRC
+
 * Configuration
 
 You might want to use different version of Wine, or storing applications and data to different places.
