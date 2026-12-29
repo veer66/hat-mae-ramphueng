@@ -163,9 +163,11 @@ cd "$HAT_MAE_RAMPHUENG_PREFIX"
 
 wget -O LineInst.exe https://desktop.line-scdn.net/win/new/LineInst.exe || die "Cannot download LineInst.exe"
 
+# ถ้าจะลองกับ Bottles เปลี่ยน WINEPREFIX ไปชี้ dir ของ Bottle
 export WINEPREFIX="$HAT_MAE_RAMPHUENG_PREFIX/wine"
 
 ensure_prefix "$WINEPREFIX" "$wine_bin" "$wineserver_bin"
 sign_prefix_dlls "$WINEPREFIX"
 
+# ถ้าจะลองกับ Bottles ลบบรรทัดช้างล่างทิ้ง
 "$wine_bin" LineInst.exe
