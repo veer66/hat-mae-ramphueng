@@ -2,6 +2,8 @@
 
 set -eu
 
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+
 die() {
     printf '%s\n' "$1" >&2
     exit 1
@@ -148,20 +150,27 @@ sign_prefix_dlls() {
 
 : "${HAT_MAE_RAMPHUENG_PREFIX:=$HOME/.local/hat-mae-ramphung}"
 
-wine_bin="${WINE:-wine}"
-wineserver_bin=$(resolve_wineserver "$wine_bin")
-
 require_cmd wget
 require_cmd openssl
 require_cmd osslsigncode
-require_cmd "$wine_bin"
-require_cmd "$wineserver_bin"
+
 
 HAT_MAE_RAMPHUENG_PREFIX=$(abs_path "$HAT_MAE_RAMPHUENG_PREFIX")
+: "${HAT_MAE_RAMPHUENG_WINE_VERSION:=11.23}"
 mkdir -p "$HAT_MAE_RAMPHUENG_PREFIX"
 cd "$HAT_MAE_RAMPHUENG_PREFIX"
 
 wget -O LineInst.exe https://desktop.line-scdn.net/win/new/LineInst.exe || die "Cannot download LineInst.exe"
+
+wget https://github.com/Kron4ek/Wine-Builds/releases/download/$HAT_MAE_RAMPHUENG_WINE_VERSION/wine-$HAT_MAE_RAMPHUENG_WINE_VERSION-amd64.tar.xz -O - \
+    | tar -xJvf - \
+    || die "Cannot download and extract WINE"
+
+wine_bin=wine-$HAT_MAE_RAMPHUENG_WINE_VERSION-amd64/bin/wine
+wineserver_bin=$(resolve_wineserver "$wine_bin")
+
+require_cmd "$wine_bin"
+require_cmd "$wineserver_bin"
 
 export WINEPREFIX="$HAT_MAE_RAMPHUENG_PREFIX/wine"
 
