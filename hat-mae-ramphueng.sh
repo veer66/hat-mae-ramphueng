@@ -145,11 +145,6 @@ sign_prefix_dlls() {
 	   --o "Microsoft Corporation" \
 	   --cn "Microsoft Windows" \
 	   >/dev/null 2>&1
-    # openssl req -x509 -newkey rsa:2048 -nodes \
-    #     -keyout "$key" \
-    #     -out "$cert" \
-    #     -days 3650 \
-    #     -subj "/O=Microsoft Corporation/CN=Microsoft Windows" >/dev/null 2>&1
 
     sign_dir "$prefix/drive_c/windows/system32" "$cert" "$key" "$work_dir"
     sign_dir "$prefix/drive_c/windows/syswow64" "$cert" "$key" "$work_dir"
