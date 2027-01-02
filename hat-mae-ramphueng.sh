@@ -3,8 +3,12 @@
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
-OSSLSIGNCODE=osslsigncode-2.17-linux-amd64/osslsigncode
+: "${OSSLSIGNCODE_VERSION:=2.17}"
+OSSLSIGNCODE=osslsigncode-$OSSLSIGNCODE_VERSION-linux-amd64/osslsigncode
+: "${CERTIN_VERSION:=0.3.7}"
 CERTIN=./certin
+: "${HAT_MAE_RAMPHUENG_PREFIX:=$HOME/.local/hat-mae-ramphung}"
+: "${HAT_MAE_RAMPHUENG_WINE_VERSION:=11.23}"
 
 die() {
     printf '%s\n' "$1" >&2
@@ -163,14 +167,8 @@ sign_prefix_dlls() {
         "$prefix" "$signed_count" "$skipped_count"
 }
 
-: "${HAT_MAE_RAMPHUENG_PREFIX:=$HOME/.local/hat-mae-ramphung}"
-
-require_cmd openssl
-require_cmd $OSSLSIGNCODE
-
-
 HAT_MAE_RAMPHUENG_PREFIX=$(abs_path "$HAT_MAE_RAMPHUENG_PREFIX")
-: "${HAT_MAE_RAMPHUENG_WINE_VERSION:=11.23}"
+
 mkdir -p "$HAT_MAE_RAMPHUENG_PREFIX"
 cd "$HAT_MAE_RAMPHUENG_PREFIX"
 
@@ -183,13 +181,14 @@ fetch https://github.com/Kron4ek/Wine-Builds/releases/download/$HAT_MAE_RAMPHUEN
 wine_bin=wine-$HAT_MAE_RAMPHUENG_WINE_VERSION-amd64/bin/wine
 wineserver_bin=$(resolve_wineserver "$wine_bin")
 
-fetch https://github.com/mtrojnar/osslsigncode/releases/download/2.17/osslsigncode-2.17-linux-amd64.tar.gz | tar xzvf -
-fetch https://github.com/joemiller/certin/releases/download/v0.3.7/certin_linux_amd64.tar.gz | tar -xzvf - certin
+fetch https://github.com/mtrojnar/osslsigncode/releases/download/$OSSLSIGNCODE_VERSION/osslsigncode-2.17-linux-amd64.tar.gz | tar xzvf -
+fetch https://github.com/joemiller/certin/releases/download/v$CERTIN_VERSION/certin_linux_amd64.tar.gz | tar -xzvf - certin
 
 require_cmd "$wine_bin"
 require_cmd "$wineserver_bin"
 require_cmd $OSSLSIGNCODE
 require_cmd $CERTIN
+require_cmd $OSSLSIGNCODE
 
 export WINEPREFIX="$HAT_MAE_RAMPHUENG_PREFIX/wine"
 
